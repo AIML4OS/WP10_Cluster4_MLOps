@@ -159,7 +159,7 @@ To ensure a smooth operation and reliability of the machine learning classificat
 
 A part of the dashboard tracks the model confidence over time. If the confidence level falls below a predefined threshold for a specific SEA department, the classification is flagged as "uncertain" (red bars) and undergoes a manual review. This allows for the detection of data drift and the identification of system downtimes via daily analysis.
 
-![Confusion Matrix for Deployed vs. New Model](../images/Anteil_sicher_unsicher_papier.png)
+![Confidence level and uncertainty for manual reviews.](../images/Anteil_sicher_unsicher_papier.png)
 
 This plot is another part of the dashboard and displays the proportion of various SEA departments within the classified expenditures. Its purpose is to identify shifts in distribution as early as possible, with monthly averages serving as the most effective basis for comparison.
 
