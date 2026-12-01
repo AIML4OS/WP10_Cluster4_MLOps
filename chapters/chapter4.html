@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8d3ad9c781c51ccd60b292c95058b2c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8d3ad9c781c51ccd60b292c95058b2c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-8d3ad9c781c51ccd60b292c95058b2c2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -397,7 +397,7 @@ Table&nbsp;1: Main types of dataset shift and how they appear in text-to-code pi
 \text{PSI} = \sum_{k=1}^{K} \left(p_k - q_k\right) \ln \frac{p_k}{q_k}
 \]</span></p>
 <p>where <span class="math inline">\(q_k\)</span> is the share of category <span class="math inline">\(k\)</span> in the reference window and <span class="math inline">\(p_k\)</span> its share in the current window. It is a symmetrised Kullback–Leibler divergence. A common rule of thumb reads PSI &lt; 0.1 as “stable”, 0.1–0.25 as “moderate shift, investigate” and &gt; 0.25 as “significant shift”. These thresholds are conventions, not statistical tests, and should be calibrated on your own historical data.</p>
-<div id="b3461c14" class="cell" data-execution_count="1">
+<div id="1c8c9325" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -480,6 +480,20 @@ Table&nbsp;1: Main types of dataset shift and how they appear in text-to-code pi
 </summary>
 <div class="solutionbox-body">
 <p>To ensure a smooth operation and reliability of the machine learning classification system, comprehensive observability measures were implemented. First of all, these include a dashboard that displays up to date operational data. This data is used for key visualizations to track the daily number of labels assigned by the machine learning algortihm, as well as the proportions of different labels assigned each day. Additionally, domain-specific metrics such as the average number and amount of expenses, and the categories used by participating households, are plotted to provide more detailed insights for the domain experts. Deviations in these metrics serve as indicators of anomalies. This proactive monitoring allows to quickly identify and address issues.</p>
+<p>A part of the dashboard tracks the model confidence over time. If the confidence level falls below a predefined threshold for a specific SEA department, the classification is flagged as “uncertain” (red bars) and undergoes a manual review. This allows for the detection of data drift and the identification of system downtimes via daily analysis.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/Anteil_sicher_unsicher_papier.png" class="img-fluid figure-img"></p>
+<figcaption>Confusion Matrix for Deployed vs.&nbsp;New Model</figcaption>
+</figure>
+</div>
+<p>This plot is another part of the dashboard and displays the proportion of various SEA departments within the classified expenditures. Its purpose is to identify shifts in distribution as early as possible, with monthly averages serving as the most effective basis for comparison.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/Anteil_SEA_Abteilung_monat.png" class="img-fluid figure-img"></p>
+<figcaption>Labels distribution by month.</figcaption>
+</figure>
+</div>
 <p>Furthermore, a human-in-the-loop approach is integrated where the collected data and the corresponding classifications are reviewed by domain experts. This manual review process ensures that any classification errors are promptly identified and corrected. Large correction lists are maintained to document these errors and facilitate continuous improvement of the system.</p>
 <p>In cases where systematic errors with significant impact are detected, we prioritize the retraining of the machine learning algorithm to address these issues and enhance the overall accuracy and reliability of the classification system. This combination of automated monitoring and human oversight ensures robust observability and maintains the integrity of our data classification processes.</p>
 </div>
