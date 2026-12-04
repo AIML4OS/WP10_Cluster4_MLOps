@@ -11,7 +11,7 @@ Two practices close this gap:
 - **Retraining**: turn newly collected and freshly labelled data into a reproducible pipeline that regularly produces a new, validated model version — closing the loop between what monitoring detects and what gets fixed.
 
 ::: {.callout-tip}
-Observability and retraining are two sides of the same loop: which monitoring flags become the training signal for the next model version.
+Observability and retraining are two sides of the same loop: what monitoring flags becomes the training signal for the next model version.
 :::
 
 ::: {.diagram}
@@ -135,7 +135,7 @@ The first report focuses on comparing two model versions, typically the most rec
 
 The second report is based on the labeled validation data and therefore allows for a more formal performance evaluation. Standard metrics such as accuracy, top-k accuracy, and F1 score are calculated and visualized. This enables a quantitative assessment of model performance and facilitates comparisons across retraining cycles.
 
-Below are examples of plots inclueded in the quality reports. A simple visualization of predicted first digits codes of the model currently in production, and the newly retrained model helps identify large prediction shifts easily. Severe differences in predictions on the first level may indicate that the newly trained model has learned substantially different patterns or behaves differently from the previous model, and therefore call for further inspection.
+Below are examples of plots included in the quality reports. A simple visualization of predicted first-digit codes of the model currently in production, and the newly retrained model helps identify large prediction shifts easily. Severe differences in predictions on the first level may indicate that the newly trained model has learned substantially different patterns or behaves differently from the previous model, and therefore call for further inspection.
 
 ![Distribution of predicted 1-digit codes](../images/Verteilung_1_Steller.png)
 
@@ -155,11 +155,11 @@ For a more detailed comparison of the predictions made by the model currently in
 </summary>
 
 <div class="solutionbox-body">
-To ensure a smooth operation and reliability of the machine learning classification system, comprehensive observability measures were implemented. First of all, these include a dashboard that displays up to date operational data. This data is used for key visualizations to track the daily number of labels assigned by the machine learning algortihm, as well as the proportions of different labels assigned each day. Additionally, domain-specific metrics such as the average number and amount of expenses, and the categories used by participating households, are plotted to provide more detailed insights for the domain experts. Deviations in these metrics serve as indicators of anomalies. This proactive monitoring allows to quickly identify and address issues.
+To ensure a smooth operation and reliability of the machine learning classification system, comprehensive observability measures were implemented. First of all, these include a dashboard that displays up to date operational data. This data is used for key visualizations to track the daily number of labels assigned by the machine learning algorithm, as well as the proportions of different labels assigned each day. Additionally, domain-specific metrics such as the average number and amount of expenses, and the categories used by participating households, are plotted to provide more detailed insights for the domain experts. Deviations in these metrics serve as indicators of anomalies. This proactive monitoring allows to quickly identify and address issues.
 
 A part of the dashboard tracks the model confidence over time. If the confidence level falls below a predefined threshold for a specific SEA department, the classification is flagged as "uncertain" (red bars) and undergoes a manual review. This allows for the detection of data drift and the identification of system downtimes via daily analysis.
 
-![Confusion Matrix for Deployed vs. New Model](../images/Anteil_sicher_unsicher_papier.png)
+![Share of certain and uncertain classifications over time (paper diaries).](../images/Anteil_sicher_unsicher_papier.png)
 
 This plot is another part of the dashboard and displays the proportion of various SEA departments within the classified expenditures. Its purpose is to identify shifts in distribution as early as possible, with monthly averages serving as the most effective basis for comparison.
 
