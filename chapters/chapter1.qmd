@@ -95,7 +95,7 @@ Secondly, we clean the data by removing punctuation and handling missing values.
 <details class="austria">
 <summary class="austria-header">
   <span class="solutionbox-icon"></span>
-  Statistics Austria: Automated pre-processing for new data
+  Statistics Austria: Centralized network drive storage
 </summary>
 
 <div class="solutionbox-body">

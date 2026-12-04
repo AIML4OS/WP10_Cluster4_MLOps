@@ -203,7 +203,7 @@ By aligning environments in this way, we reduce the risk of incompatibilities an
 <details class="destatis">
 <summary class="destatis-header">
   <span class="solutionbox-icon"></span>
-  German Federal Statistical Office: Cloudera AI Inference 
+  German Federal Statistical Office: Unified development and production setup
 </summary>
 
 <div class="solutionbox-body">

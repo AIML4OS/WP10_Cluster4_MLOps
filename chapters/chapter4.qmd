@@ -20,9 +20,9 @@ Observability and retraining are two sides of the same loop: what monitoring fla
 
 This loop is what @google2020mlops calls *continuous training* (MLOps "level 1"): the pipeline, not a person, is what gets deployed, and new model versions are produced by re-running it. @sculley2015hidden list monitoring and feedback loops among the main sources of hidden technical debt in ML systems, and the interview study by @shankar2022operationalizing finds that keeping models healthy *after* deployment is where practitioners spend much of their effort.
 
-# Observability
+## Observability
 
-## What can go wrong: a taxonomy of drift
+### What can go wrong: a taxonomy of drift
 
 A text classifier learns the joint distribution $P(X, Y)$ of input texts $X$ and codes $Y$ seen in its training data. In production that distribution changes. The changes are usually grouped into three families [@morenotorres2012unifying; @quinonero2009dataset; @gama2014survey]:
 
@@ -38,9 +38,9 @@ On top of these, there is a fourth, very common category: **upstream pipeline fa
 
 For official statistics, concept drift caused by classification revisions deserves particular attention. Unlike gradual drift, it is **announced in advance** and **abrupt**. The cost is a new labelled dataset in the new version of the classification, usually built by combining correspondence tables, double coding during a transition period, and (increasingly) LLM-assisted relabelling (see the Insee box below).
 
-## What to monitor: four layers
+### What to monitor: four layers
 
-Monitoring is best organised in layers, from the cheapest and fastest signals to the most expensive and most informative ones [@huyen2022designing, ch. 8; @breck2017mltestscore]. None of them works without a prerequisite: **log every prediction** together with its input, its confidence score, the model version that produced it and a timestamp. You cannot monitor what you did not record. Because inputs are often confidential survey answers, the prediction log must follow the same access rights and retention rules as the source data.
+Monitoring is best organised in layers, from the cheapest and fastest signals to the most expensive and most informative ones [@huyen2022designing, ch. 8; @breck2017mltestscore]. None of them works without a prerequisite: **traceability of predictions**. Record enough information to trace each prediction back to its input, its confidence score, the model version that produced it and a timestamp. Exhaustive logging of every single call is not always necessary (or allowed), but you cannot monitor what you did not record. Because inputs are often confidential survey answers, the prediction log must follow the same access rights and retention rules as the source data.
 
 **1. Service health.** Is the API up and fast enough? Track latency (median and 95th/99th percentiles), throughput, error rates (HTTP 4xx/5xx) and resource usage. These are classic software metrics, usually collected with tools like [Prometheus](https://prometheus.io/) and shown in [Grafana](https://grafana.com/) [@prometheus]. They say nothing about prediction quality, but they are the first thing to break.
 
@@ -98,7 +98,7 @@ To estimate the accuracy of the full production pipeline without bias, set aside
 
 Once labels are available, compute the **same metrics as at validation time** (accuracy, macro-F1, per-class scores, calibration error) so that production figures can be compared directly with the model's validation report. For the choice of which records to send to annotators beyond the random audit, *active learning* strategies (uncertainty sampling, diversity sampling) can maximise the value of each annotation [@settles2009active; @monarch2021hitl].
 
-## Dashboards and alerts
+### Dashboards and alerts
 
 Signals only help if someone looks at them. Two complementary outputs are common:
 
@@ -172,9 +172,9 @@ In cases where systematic errors with significant impact are detected, we priori
 </div>
 </details>
 
-# Retraining
+## Retraining
 
-## When to retrain
+### When to retrain
 
 There are three common retraining triggers, and most production pipelines combine them [@huyen2022designing, ch. 9]:
 
@@ -184,14 +184,14 @@ There are three common retraining triggers, and most production pipelines combin
 
 Retraining has a cost: compute, validation effort, qualification on the production platform (see the Serving chapter), and the risk of regressions. The goal is not to retrain as often as possible, but often enough that the model does not degrade between two versions.
 
-## What to retrain on
+### What to retrain on
 
 - **Accumulate, don't replace.** New labelled data is usually *added* to the historical training set rather than replacing it, so the model keeps rare classes it has seen only in older data. A sliding window, which forgets the oldest data, makes sense only when old labels have become wrong, e.g. after a classification change.
 - **Apply corrections everywhere.** Expert correction lists should be applied to *both* historical and new data, through the versioned preprocessing step (Data chapter), so the same error does not come back at the next retraining.
 - **Never train on the model's own unchecked predictions.** Auto-coded records that were never reviewed must not be fed back as training labels: the model would learn from its own mistakes and strengthen them, a classic *feedback loop* [@sculley2015hidden]. Only human-validated (or explicitly audited) labels belong in the training set.
 - **Version everything.** Every retraining produces a new dataset version, new split IDs, a new model version, and a validation report linking them, so that any production version can be traced back to exactly what it was trained on.
 
-## How to promote a retrained model
+### How to promote a retrained model
 
 A retrained model is a *challenger* to the current *champion* in production. Before promotion it should go through the **same automated validation** as described in the Model chapter (same metrics, same test sets, plus the newest labelled data), and a direct comparison with the champion:
 
@@ -246,7 +246,7 @@ Within the training pipeline, the data is initially split into training and test
 </div>
 </details>
 
-# Checklist {.unnumbered}
+## Checklist {.unnumbered}
 
 ::: {.callout-note .checklist icon=false}
 ## Does my MLOps pipeline verify this?
@@ -290,7 +290,7 @@ Within the training pipeline, the data is initially split into training and test
 - [GRAAL](https://inseefrlab.github.io/GRAAL/): Insee's agentic approach to monitoring and relabelling.
 :::
 
-# References {.unnumbered}
+## References {.unnumbered}
 
 ::: {#refs}
 :::
