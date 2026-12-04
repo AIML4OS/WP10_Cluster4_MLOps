@@ -5,9 +5,9 @@ format: html # This qmd file will be compiled as an HTML web page
 
 One of the most important practices for Machine Learning projects is to strictly separate data, code (incl. model architecture, training code, API etc.) and the compute environment.
 
-Enforcing such a separation enable to:
+Enforcing such a separation enables:
 
-- have a strict reproducibility of the full pipeline
+- strict reproducibility of the full pipeline
 - independence and better maintainability for each of the components
 
 This separation is the first of the "three levels of ML software" (data, model, code) described by [ml-ops.org](https://ml-ops.org/content/three-levels-of-ml-software), and its absence is one of the main sources of the *hidden technical debt* of ML systems [@sculley2015hidden]. In the official statistics context, it also directly supports the FAIR principles: data should be findable, accessible, interoperable and reusable [@wilkinson2016fair].
@@ -85,8 +85,8 @@ For rights management, we use Ranger, which provides a big variety of access con
 
 The data cleaning in our project is quite straightforward, since the text entries contain short texts (mostly keywords) instead of long ones. 
 First, data augmentation is performed by adding new text entries (e.g. text like "groceries" or "beverages") to the dataset, adding multiple newly generated text values to each household to enrich the data. 
-Adding a variety of new textual entries helps the model to generelize better. 
-Secondly, we clean the data by removing punctation and handling missing values. 
+Adding a variety of new textual entries helps the model to generalize better. 
+Secondly, we clean the data by removing punctuation and handling missing values. 
 
 </div>
 </details>

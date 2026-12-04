@@ -127,12 +127,12 @@ This separation between the *application repository* (the API code) and the *CD 
 <details class="destatis">
 <summary class="destatis-header">
   <span class="solutionbox-icon"></span>
-  German Federal Statistical Office: automatic deployement through Cloudera AI Model Component
+  German Federal Statistical Office: automatic deployment through Cloudera AI Model Component
 </summary>
 
 <div class="solutionbox-body">
 
-Using separate development and production environments built from the same setup enables easy deployment. The transition from experimentation to production is standardized and simplified by the Cloudera AI Model component, which packages a trained model, defines its serving logic, and deploys it as a live endpoint with built-in monitoring, versioning, and rollback capabilities. Cloudera automatically builds a Docker image containing the base runtime, dependencies, model, and serving wrapper code, deploying it to a managed Kubernetes cluster hosted on private servers ultimately deploing the model as a REST API endpoint.
+Using separate development and production environments built from the same setup enables easy deployment. The transition from experimentation to production is standardized and simplified by the Cloudera AI Model component, which packages a trained model, defines its serving logic, and deploys it as a live endpoint with built-in monitoring, versioning, and rollback capabilities. Cloudera automatically builds a Docker image containing the base runtime, dependencies, model, and serving wrapper code, deploying it to a managed Kubernetes cluster hosted on private servers, ultimately deploying the model as a REST API endpoint.
 
 </div>
 </details>
